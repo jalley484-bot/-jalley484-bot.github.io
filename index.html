@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Data Is Yours - by Jessica Alley</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#FFF7ED;color:#1c1917;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:20px}
+.hero{background:#111827;color:white;border-radius:20px;padding:28px 22px}
+.hero h1{font-size:34px;line-height:1.1;margin:0}.hero p{opacity:.9}
+.btn{display:block;text-align:center;background:#EA580C;color:white;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;margin:12px 0;font-size:18px}
+.card{background:white;border:1px solid #fed7aa;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h2{font-size:24px;margin:6px 0} h3{margin-top:18px}
+.opt{border:2px solid #e7e5e4;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#fff}
+.opt.correct{border-color:#16a34a;background:#f0fdf4}.opt.wrong{border-color:#dc2626;background:#fef2f2}
+label{display:block;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;margin:8px 0}
+input{transform:scale(1.4);margin-right:10px}
+.result{background:#111827;color:white;border-radius:14px;padding:16px;margin-top:12px}
+.promptbox{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:12px;margin:10px 0;font-size:14px}
+.small{font-size:13px;color:#57534e} .footer{text-align:center;padding:20px;color:#78716c;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="hero"><p style="margin:0;letter-spacing:1px;font-weight:700;color:#fdba74">BY JESSICA ALLEY • CREATOR OF THE BYPASS MANUAL</p><h1>Your Data Is Yours</h1><p>Learn what companies know, what it's worth, and how to take it back. One-time. Yours forever. No signup. No subscription.</p><a class="btn" href="#game">▶ Start the Game - Data Detective</a><a class="btn" style="background:white;color:#111827" href="#worth">💰 What Is MY Data Worth?</a></div>
+<div class="card" id="game"><h2>🕵️ Data Detective Game</h2><p>Score: <b><span id="score">0</span>/5</b> • <span id="progress">Question 1 of 5</span></p><div id="qbox"></div><button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">Next →</button></div>
+<div class="card" id="worth"><h2>💰 What Is YOUR Data Worth?</h2><p class="small">Check what you do. This is an educational estimate, not a guaranteed payout. One click is pennies. A full life profile is worth hundreds per year to data buyers.</p>
+<label><input type="checkbox" class="calc" value="80"> I use social media</label>
+<label><input type="checkbox" class="calc" value="120"> I shop online</label>
+<label><input type="checkbox" class="calc" value="100"> I use maps / location</label>
+<label><input type="checkbox" class="calc" value="60"> I use loyalty cards / coupons</label>
+<label><input type="checkbox" class="calc" value="90"> I use health / fitness apps</label>
+<label><input type="checkbox" class="calc" value="70"> I watch videos / stream</label>
+<div class="result" id="worthResult">Check boxes above to see your estimate.<br><b>Your profile could be worth $0 - $0 per year to data buyers.</b></div><p class="small">Why so much? Companies buy dragnets — billions of tiny pieces. Alone, one piece is worthless. Together, your full profile helps them predict what you'll buy, where you'll go, and what you'll click.</p></div>
+<div class="card"><h2>🧰 Take Back Toolkit</h2><h3>1. Request Your Data</h3><p>Copy this and email it to any company:</p><div class="promptbox">Subject: Request for a copy of my personal data<br><br>Hello, I request a copy of all personal data you hold on me. Please include what you collected, where you got it, and who you shared it with. Thank you, [Your Name]</div><h3>2. Delete / Opt-Out</h3><p>On your phone: Settings → Privacy → Tracking → Turn off “Allow Apps to Request to Track.” In each app: Settings → Privacy → Delete my data / Do Not Sell My Info.</p><h3>3. Sell It Smart</h3><p>Never sell passwords, health records, or ID numbers. Only consider selling <b>aggregated insights</b> through a trusted data cooperative or marketplace, and always read the contract. If you don’t understand it, don’t sign it.</p></div>
+<div class="card"><h2>🤖 Your Personal Data Assistant Prompts</h2><p>Copy one, paste it into any free AI (like Meta AI, ChatGPT, Gemini):</p><div class="promptbox"><b>Prompt 1:</b> Explain my privacy settings in plain English. What is this app collecting and how do I turn it off?</div><div class="promptbox"><b>Prompt 2:</b> Help me write a data deletion request to [company name] in simple, polite language.</div><div class="promptbox"><b>Prompt 3:</b> What is this privacy policy really saying? Summarize the tricky parts in bullet points a regular person can understand.</div></div>
+<div class="card"><h2>About Jessica Alley</h2><p>Jessica Alley created <b>The Bypass Manual</b> — actionable steps to help regular people navigate difficult systems. <b>Your Data Is Yours</b> is part of that mission: if you create the data, you should decide what happens to it.</p><a class="btn" href="https://jalley484-bot.github.io/bypass-manual">📖 Get The Bypass Manual →</a><p class="small">This is education, not legal advice. Laws are different in each state. In California you have a right to request your data under CCPA. In other states, protections are still growing.</p></div>
+<div class="footer">Your Data Is Yours • by Jessica Alley • One-time. Yours Forever.</div>
+</div>
+<script>
+const qs=[
+{q:"What counts as your personal data?",opts:["Only your name and address","Your location, clicks, purchases, searches, and voice","Only what you post publicly"],a:1,why:"Almost everything counts — where you go, what you click, what you buy, even how long you look at a post."},
+{q:"Who is collecting your data?",opts:["Only hackers","Apps, websites, stores, loyalty cards, and data brokers","Only the government"],a:1,why:"Hundreds of companies collect it. Most you never heard of. They buy and sell it to each other."},
+{q:"What is ONE click worth?",opts:["About $100","A fraction of a penny","$10"],a:1,why:"One click is almost worthless. But your FULL profile — location + shopping + health + habits — is worth $200 to $1,500+ per year to buyers."},
+{q:"What is the Agree Button Trap?",opts:["The button is broken","Companies make Agree big and bright, and Decline tiny, hidden, or confusing","Agree means you get a prize"],a:1,why:"It's called a dark pattern. You're tired, so you click Agree. You didn't really agree — you gave up."},
+{q:"What is the first step to take it back?",opts:["Delete the internet","Ask for a copy of your data, then decide what to delete or opt-out of","Never use a phone again"],a:1,why:"You can't control what you can't see. Ask for your file first. Then you decide."}
+];
+let i=0,score=0;
+function render(){let q=qs[i];document.getElementById('progress').textContent=`Question ${i+1} of 5`;document.getElementById('qbox').innerHTML=`<h3>${q.q}</h3>`+q.opts.map((o,idx)=>`<div class="opt" onclick="answer(${idx},this)">${o}</div>`).join('')+`<p id="why" style="display:none"></p>`;document.getElementById('nextBtn').style.display='none';}
+function answer(idx,el){let q=qs[i];if(el.dataset.done) return;let opts=document.querySelectorAll('.opt');opts.forEach(o=>o.dataset.done=1);if(idx===q.a){el.classList.add('correct');score++;document.getElementById('score').textContent=score;}else{el.classList.add('wrong');opts[q.a].classList.add('correct');}let w=document.getElementById('why');w.style.display='block';w.innerHTML=`<b>${idx===q.a?'✅ Correct!':'💡 Not quite.'}</b> ${q.why}`;document.getElementById('nextBtn').style.display='block';if(i===4) document.getElementById('nextBtn').textContent='See Your Result →';}
+function nextQ(){if(i<4){i++;render();}else{document.getElementById('qbox').innerHTML=`<h3>🎉 You finished!</h3><p>You got <b>${score}/5</b>. ${score>=4?'You are already ahead of most people. Now use the Toolkit below to take the next step.':'Great start. Now use the Toolkit below — that is where the real power is.'}</p>`;document.getElementById('nextBtn').style.display='none';}}
+document.querySelectorAll('.calc').forEach(c=>c.addEventListener('change',()=>{let s=0;document.querySelectorAll('.calc:checked').forEach(x=>s+=parseInt(x.value));let lo=Math.round(s*0.6),hi=Math.round(s*1.4);document.getElementById('worthResult').innerHTML=`You checked ${document.querySelectorAll('.calc:checked').length} things.<br><b>Your profile could be worth $${lo} - $${hi} per year to data buyers.</b><br><span style="font-size:13px;opacity:.8">Educational estimate only.</span>`;}));
+render();
+</script></body></html>
